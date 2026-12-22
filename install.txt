@@ -1,0 +1,45 @@
+CamScanner 扫描全能王 增强插件 — 安装说明
+==========================================
+
+一、上传仓库
+  把本目录下所有文件上传到 GitHub 仓库根目录（保持 scripts/ 子目录结构）：
+    CamScanner.plugin
+    icon.png
+    README.md
+    install.txt
+    _test.js
+    scripts/cs-core.js
+    scripts/cs-purchase.js
+    scripts/cs-ads.js
+    scripts/cs-ocr-quota.js
+
+  网页上传即可：仓库页 -> Add file -> Upload files -> 拖入全部 -> Commit。
+  注意 scripts/ 要作为子目录一起上传，不要拍平。
+
+二、改占位
+  仓库确认后，把插件头两行里的 OWNER/REPO 换成你的用户名/仓库名：
+    #!homepage=https://github.com/wuleaves/loon-camscanner-plugin
+    #!icon=https://raw.githubusercontent.com/wuleaves/loon-camscanner-plugin/main/icon.png
+
+  本地一条命令改完（在插件目录执行，PowerShell）：
+    .\tools\set-repo.ps1 -Owner 你的用户名 -Repo 你的仓库名
+
+  或者在 GitHub 网页上直接编辑 CamScanner.plugin 这两行，Commit。
+
+三、装到 Loon
+  1. Loon -> 配置 -> 插件 -> 右上角 "+"
+  2. 粘贴原始链接：
+       https://raw.githubusercontent.com/wuleaves/loon-camscanner-plugin/main/CamScanner.plugin
+  3. 安装 -> 打开插件开关
+  4. 设置 -> MitM -> 生成并安装证书 -> 在 iOS 设置里信任
+  5. 后台划掉扫描全能王，重新打开
+
+四、验证是否生效
+  - App 首页不再出现开屏广告 / 顶部 banner
+  - "我的"页会员标识为已开通
+  - 扫描 -> OCR 识别不再提示次数不足
+  - 导出 PDF 无右上角水印
+
+五、本地回归测试（改脚本后必跑）
+    node _test.js
+  期望输出最后一行：ALL PASS

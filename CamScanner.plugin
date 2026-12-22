@@ -1,0 +1,39 @@
+#!name=CamScanner 扫描全能王 增强 (7.32.0)
+#!desc=去广告/去会员墙/OCR·翻译·转换额度解锁/水印移除，基于 7.32.0 (com.intsig.CamScannerLite) 二进制中的真实接口面改写。
+#!system=iOS
+#!author=little-code-sauce
+#!homepage=https://github.com/wuleaves/loon-camscanner-plugin
+#!icon=https://raw.githubusercontent.com/wuleaves/loon-camscanner-plugin/main/icon.png
+
+[Rule]
+DOMAIN-SUFFIX,log.intsig.net,REJECT
+DOMAIN-SUFFIX,bug-report.intsig.net,REJECT
+DOMAIN-SUFFIX,app.adjust.com,REJECT
+DOMAIN-SUFFIX,appsflyer.com,REJECT
+DOMAIN,api-adservices.apple.com,REJECT
+DOMAIN-SUFFIX,fengkongcloud.com,REJECT
+DOMAIN-SUFFIX,datarangers.com,REJECT
+DOMAIN-SUFFIX,datarangers.com.cn,REJECT
+DOMAIN-SUFFIX,oceanengine.com,REJECT
+DOMAIN-SUFFIX,firebaselogging.googleapis.com,REJECT
+DOMAIN-SUFFIX,crashlyticsreports-pa.googleapis.com,REJECT
+DOMAIN-SUFFIX,analytics.oceanengine.com,REJECT
+
+[URL Rewrite]
+^https://api-cs\.intsig\.net/api/v[0-9]+/domain - reject
+^https://api-cs\.intsig\.net/ad/ - reject
+^https://open\.camscanner\.com/sync/ad/hardware/papers/get_ - reject
+^https://data\.camscanner\.com/ad/ - reject
+^https://ss-static\.intsig\.net/.*\.mp4 - reject
+
+[Script]
+http-response ^https?://(api\.intsig\.net|api-cs\.intsig\.net|api-cs-cn\.intsig\.net|api-cs-bak\.intsig\.net|api-corp-cn\.intsig\.net|cs8\.intsig\.net|cs1\.intsig\.net|cs2\.intsig\.net|d82\.intsig\.net|d2100\.intsig\.net|ipv4-cs\.intsig\.net|v3\.camscanner\.com|open\.camscanner\.com|open-sandbox\.camscanner\.com|camexam\.intsig\.net)/ script-path=scripts/cs-core.js, requires-body=true, max-size=524288, timeout=20, tag=CamScanner-ServerState
+
+http-response ^https?://(api\.intsig\.net/purchase|api-cs\.intsig\.net/purchase|api-cs-cn\.intsig\.net/purchase|api-cs-bak\.intsig\.net/purchase)/ script-path=scripts/cs-purchase.js, requires-body=true, max-size=131072, timeout=20, tag=CamScanner-Purchase
+
+http-response ^https?://(api-cs\.intsig\.net|api-cs-cn\.intsig\.net|api\.intsig\.net)/[a-z_/]*ad([^a-z]|/|$) script-path=scripts/cs-ads.js, requires-body=true, max-size=524288, timeout=20, tag=CamScanner-Ads
+
+http-response ^https?://((api-cs\.intsig\.net|api-cs-cn\.intsig\.net|api\.intsig\.net)/(api|user|cs|servicelist|opencv)|cs-ai-center[a-z\-]*\.camscanner\.com|open\.camscanner\.com/(edapi|sync)) script-path=scripts/cs-ocr-quota.js, requires-body=true, max-size=524288, timeout=20, tag=CamScanner-Quota
+
+[MITM]
+hostname = %APPEND% api.intsig.net, api-cs.intsig.net, api-cs-cn.intsig.net, api-cs-bak.intsig.net, api-corp-cn.intsig.net, cs1.intsig.net, cs2.intsig.net, cs8.intsig.net, d82.intsig.net, d2100.intsig.net, ipv4-cs.intsig.net, camexam.intsig.net, v3.camscanner.com, open.camscanner.com, open-sandbox.camscanner.com, mo.camscanner.com, mo-premium.camscanner.com, mo-premium-cn.camscanner.com, mo-features.camscanner.com, mo-ai-us.camscanner.com, mo-translate.camscanner.com, cs-ai-center-us.camscanner.com, data.camscanner.com
